@@ -13,7 +13,7 @@ public class game{
         if (!choice.equals("0")){
             System.out.println();
             while(true){
-                System.out.println("----- Current Board -----");
+                System.out.println("------ Current Board ------");
                 for (int i = 0; i<3; i++){
                     System.out.print("   ");
                     System.out.println(Arrays.deepToString(grid[i]));
@@ -22,6 +22,10 @@ public class game{
                     try{
                         System.out.print("Enter where you'll put your \"X\": ");
                         int answer = input.nextInt();
+                        if (answer<0 || answer>=10){
+                            System.out.println("Enter from range 1-9.");
+                            continue;
+                            }
                         }
                         catch(InputMismatchException batcharacters){
                             System.out.println("Please nter a valid area.");
@@ -42,6 +46,7 @@ public class game{
                             continue;
                         }
                 }
+
                 System.out.println();
                 turns += 1;
             }
