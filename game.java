@@ -4,6 +4,8 @@ import java.util.InputMismatchException;
 public class game{
     public static void main (String [] args){
         int turns = 0;
+        int iFirstLevel = 0;
+        int iSecondLevel = 0;
         Scanner input = new Scanner(System.in);
         System.out.print("Tic-Tac-Toe Game\nPress \'Any Keys\' to Play / Press \'0\' to Close.\t\t\t");
         String choice = input.next();
