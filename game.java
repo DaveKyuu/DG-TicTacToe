@@ -35,6 +35,10 @@ public class game
                 continue;
             }
 
+            // if (!gameSystem.addTurn(answer))
+            // System.out.println("Slot already occupied");
+            // continue;
+
             gameSystem.setNextTurn();
             System.out.println();
         }
