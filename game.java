@@ -1,17 +1,28 @@
 import java.util.Scanner;
 import java.util.Arrays;
 import java.util.InputMismatchException;
-public class game{
-    public static void main (String [] args){
+import GameSystem;
+
+public class game
+{
+    public static void main (String[] args)
+    {
+        GameSystem gameSystem = new GameSystem();
+
         int turns = 0;
         int iFirstLevel = 0;
         int iSecondLevel = 0;
+
         Scanner input = new Scanner(System.in);
         System.out.print("Tic-Tac-Toe Game\nPress \'Any Keys\' to Play / Press \'0\' to Close.\t\t\t");
         String choice = input.next();
-        String [][] grid = new String [3][3];
-        if (!choice.equals("0")){
+
+        int[][] grid = new String[3][3];
+
+        if (!choice.equals("0"))
+        {
             System.out.println();
+
             while(true){
                 System.out.println("------ Current Board ------");
                 for (int i = 0; i<3; i++){
@@ -28,7 +39,7 @@ public class game{
                             }
                         }
                         catch(InputMismatchException batcharacters){
-                            System.out.println("Please nter a valid area.");
+                            System.out.println("Please enter a valid area.");
                             input.nextLine();
                             System.out.println();
                             continue;
@@ -51,6 +62,7 @@ public class game{
                 turns += 1;
             }
         }
+
         input.close();
     }
 }
