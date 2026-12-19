@@ -3,6 +3,7 @@ import java.util.Arrays;
 public class GameSystem
 {
     int[][] grid = new int[3][3];
+    char currentTurn = 'X';
     boolean exitValue = false;
 
     public void printGrid()
@@ -16,7 +17,7 @@ public class GameSystem
         }
     }
 
-    public boolean addTurn(int state)
+    public boolean addTurn(int position)
     {
         // Add turn states:
         // 1: x
@@ -24,6 +25,23 @@ public class GameSystem
         // return true if successful, otherwise false
 
         return false;
+    }
+
+    public char getCurrentTurn()
+    {
+        return currentTurn;
+    }
+
+    public void setNextTurn()
+    {
+        if (currentTurn == 'X')
+        {
+            currentTurn = 'O';
+        }
+        else
+        {
+            currentTurn = 'X';
+        }
     }
 
     public void clear(int[][] grid)
