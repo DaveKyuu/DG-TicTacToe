@@ -1,8 +1,9 @@
 public class GameSystem
 {
-    int[][] grid = new int[3][3];
-    char currentTurn = 'X';
-    boolean exitValue = false;
+    private int[][] grid = new int[3][3];
+    private int moveCount = 0;
+    private char currentTurn = 'X';
+    private boolean exitValue = false;
 
     public void printGrid()
     {
@@ -43,15 +44,14 @@ public class GameSystem
     {
         int secondLevel = (position%3>0)?(position%3)-1:2;
         int firstLevel = ((position-secondLevel)/3>0)?((position-secondLevel)/3):0;
-        if (currentTurn=='X' && grid[firstLevel][secondLevel]==0){
-            grid[firstLevel][secondLevel] = 1;
-            return true;
-        }
-        else if (currentTurn=='O' && grid[firstLevel][secondLevel]==0){
-            grid[firstLevel][secondLevel] = 2;
-            return true;
-        }
-        return false;
+
+        if (grid[firstLevel][secondLevel] != 0)
+            return false;
+
+        grid[firstLevel][secondLevel] = currentTurn == 'X' ? 1 : 2;
+        moveCount++;
+
+        return true;
     }
 
     public char getCurrentTurn()
@@ -76,7 +76,7 @@ public class GameSystem
         // clear grid
     }
 
-    public int checkWinner(int[][] grid){
+    public int checkWinner(){
         for (int i=0; i<3; i++){
             if((grid[i][0] == 1 && grid[i][1] == 1 && grid[i][2]==1)
             ||(grid[0][i] == 1 && grid[1][i] == 1 && grid[2][i]==1)){
@@ -89,18 +89,17 @@ public class GameSystem
         }
         if((grid[0][0] ==2 && grid[1][1] ==2 && grid[2][2] ==2)
             ||(grid[2][0] ==2 && grid[1][1] ==2 && grid[0][2] ==2)){
-                return 2;
-            }
+            return 2;
+        }
         if((grid[0][0] ==1 && grid[1][1] ==1 && grid[2][2] ==1)
             ||(grid[2][0] ==1 && grid[1][1] ==1 && grid[0][2] ==1)){
-                return 1;
-            }
-        else{return 0;}
+            return 1;
+        }
 
-        // return 0 no winner
-        // return 1 player 1 win
-        // return 2 player 2 win
+        if (moveCount == 9)
+            return 3;
 
+        return 0;
     }
 
     public void exit()
