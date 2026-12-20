@@ -38,9 +38,6 @@ public class game
                 continue;
             }
 
-            // if (!gameSystem.addTurn(answer))
-            // System.out.println("Slot already occupied");
-            // continue;
             if(gameSystem.checkWinner(gameSystem.grid)==1){
                 System.out.println("X is the winner!");
                 break;
