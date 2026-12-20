@@ -12,7 +12,7 @@ public class GameSystem
 
         for (int i = 0; i < 3; i++)
         {
-            System.out.print("   ");
+            System.out.print("         ");
             System.out.println(Arrays.toString(grid[i]));
         }
     }
@@ -54,13 +54,31 @@ public class GameSystem
         // clear grid
     }
 
-    public int checkWinner(int[][] grid)
-    {
+    public int checkWinner(int[][] grid){
+        for (int i=0; i<3; i++){
+            if((grid[i][0] == 1 && grid[i][1] == 1 && grid[i][2]==1)
+            ||(grid[0][i] == 1 && grid[1][i] == 1 && grid[2][i]==1)){
+                return 1;
+            }
+            if((grid[i][0] == 2 && grid[i][1] == 2 && grid[i][2]==2)
+            ||(grid[0][i] == 2 && grid[1][i] == 2 && grid[2][i]==2)){
+                return 2;
+            }
+        }
+        if((grid[0][0] ==2 && grid[1][1] ==2 && grid[2][2] ==2)
+            ||(grid[2][0] ==2 && grid[1][1] ==2 && grid[0][2] ==2)){
+                return 2;
+            }
+        if((grid[0][0] ==1 && grid[1][1] ==1 && grid[2][2] ==1)
+            ||(grid[2][0] ==1 && grid[1][1] ==1 && grid[0][2] ==1)){
+                return 1;
+            }
+        else{return 0;}
+
         // return 0 no winner
         // return 1 player 1 win
         // return 2 player 2 win
 
-        return 0;
     }
 
     public void exit()
