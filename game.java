@@ -62,8 +62,6 @@ public class game
                     gameSystem.exit();
                     break;
             }
-
-            gameSystem.setNextTurn();
         }
 
         input.close();
