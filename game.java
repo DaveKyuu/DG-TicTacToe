@@ -22,6 +22,10 @@ public class game
             try {
                 System.out.print("Enter where you'll put your \"" + gameSystem.getCurrentTurn() + "\": ");
                 int answer = input.nextInt();
+                if (gameSystem.addTurn(answer)==false){
+                    System.out.println("\nSlot already occupied");
+                    continue;
+                }
 
                 if (answer <= 0 || answer >= 10)
                 {
@@ -34,7 +38,7 @@ public class game
                 System.out.println();
                 continue;
             }
-
+            
             // if (!gameSystem.addTurn(answer))
             // System.out.println("Slot already occupied");
             // continue;

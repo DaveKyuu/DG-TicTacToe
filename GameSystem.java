@@ -19,11 +19,16 @@ public class GameSystem
 
     public boolean addTurn(int position)
     {
-        // Add turn states:
-        // 1: x
-        // 2: o
-        // return true if successful, otherwise false
-
+        int secondLevel = (position%3>0)?(position%3)-1:2;
+        int firstLevel = ((position-secondLevel)/3>0)?((position-secondLevel)/3):0;
+        if (currentTurn=='X' && grid[firstLevel][secondLevel]==0){
+            grid[firstLevel][secondLevel] = 1;
+            return true;
+        }
+        else if (currentTurn=='O' && grid[firstLevel][secondLevel]==0){
+            grid[firstLevel][secondLevel] = 2;
+            return true;
+        }
         return false;
     }
 
