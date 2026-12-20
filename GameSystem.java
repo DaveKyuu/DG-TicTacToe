@@ -50,6 +50,7 @@ public class GameSystem
 
         grid[firstLevel][secondLevel] = currentTurn == 'X' ? 1 : 2;
         moveCount++;
+        currentTurn = currentTurn == 'X' ? 'O' : 'X';
 
         return true;
     }
@@ -59,19 +60,7 @@ public class GameSystem
         return currentTurn;
     }
 
-    public void setNextTurn()
-    {
-        if (currentTurn == 'X')
-        {
-            currentTurn = 'O';
-        }
-        else
-        {
-            currentTurn = 'X';
-        }
-    }
-
-    public void clear(int[][] grid)
+    public void clear()
     {
         // clear grid
     }
