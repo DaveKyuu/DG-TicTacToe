@@ -1,5 +1,3 @@
-import java.util.Arrays;
-
 public class GameSystem
 {
     int[][] grid = new int[3][3];
@@ -8,13 +6,37 @@ public class GameSystem
 
     public void printGrid()
     {
-        System.out.println("------ Current Board ------");
+        System.out.print("------ Current Board ------\n\n");
 
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < 5; i++)
         {
-            System.out.print("         ");
-            System.out.println(Arrays.toString(grid[i]));
+            if (i % 2 == 1)
+            {
+                System.out.println("---+---+---");
+                continue;
+            }
+
+            System.out.print(' ');
+
+            for (int j = 0; j < 5; j++)
+            {
+                if (j % 2 == 0)
+                {
+                    if (grid[i / 2][j / 2] == 0)
+                        System.out.print(i / 2 * 3 + 1 + j / 2);
+                    else
+                        System.out.print(grid[i / 2][j / 2] == 1 ? 'X' : 'O');
+
+                    continue;
+                }
+
+                System.out.print(" | ");
+            }
+
+            System.out.print('\n');
         }
+
+        System.out.print('\n');
     }
 
     public boolean addTurn(int position)
