@@ -18,7 +18,18 @@ public class game
         while (!gameSystem.shouldExit())
         {
             gameSystem.printGrid();
-
+            if(gameSystem.checkWinner(gameSystem.grid)==1){
+                System.out.println("X is the winner!");
+                break;
+            }
+            else if(gameSystem.checkWinner(gameSystem.grid)==2){
+                System.out.println("O is the winner!");
+                break;
+            }
+            else if (movecount==8 && gameSystem.checkWinner(gameSystem.grid)==0){
+                System.out.println("The game is draw!");
+                break;
+            }
             try {
                 System.out.print("Enter where you'll put your \"" + gameSystem.getCurrentTurn() + "\": ");
                 int answer = input.nextInt();
@@ -36,22 +47,6 @@ public class game
                 input.nextLine();
                 System.out.println();
                 continue;
-            }
-
-            // if (!gameSystem.addTurn(answer))
-            // System.out.println("Slot already occupied");
-            // continue;
-            if(gameSystem.checkWinner(gameSystem.grid)==1){
-                System.out.println("X is the winner!");
-                break;
-            }
-            else if(gameSystem.checkWinner(gameSystem.grid)==2){
-                System.out.println("O is the winner!");
-                break;
-            }
-            else if (movecount==8 && gameSystem.checkWinner(gameSystem.grid)==0){
-                System.out.println("The game is draw!");
-                break;
             }
             movecount++;
             gameSystem.setNextTurn();
